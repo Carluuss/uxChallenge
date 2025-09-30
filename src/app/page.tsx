@@ -1,95 +1,76 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+'use client'
 
-export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>src/app/page.tsx</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+import { useState } from "react";
+import Lista from "./components/Lista/Lista";
+import Item from "./models/item";
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
-  );
+import * as S from "./styles/styles"
+
+interface Product {
+  id: number;
+  name: string;
+  price: number;
+  image: string;
+  description: string;
 }
+
+const mockProducts: Item[] = [
+  {
+    id: "1",
+    name: "Smartphone Galaxy Pro",
+    price: 899.99,
+    image: "📱",
+    description: "Último modelo com câmera profissional",
+  },
+  {
+    id: "2",
+    name: "Tênis Esportivo Running",
+    price: 299.99,
+    image: "👟",
+    description: "Conforto e performance para corridas",
+  },
+  {
+    id: "3",
+    name: "Fone Bluetooth Premium",
+    price: 199.99,
+    image: "🎧",
+    description: "Cancelamento de ruído ativo",
+  },
+  {
+    id: "4",
+    name: "Mochila Adventure 40L",
+    price: 159.99,
+    image: "🎒",
+    description: "Resistente à água para aventuras",
+  },
+  {
+    id: "5",
+    name: "Relógio Smart Fitness",
+    price: 249.99,
+    image: "⌚",
+    description: "Monitor cardíaco e GPS integrado",
+  },
+  {
+    id: "6",
+    name: "Livro: Desenvolvimento Web",
+    price: 89.99,
+    image: "📚",
+    description: "Guia completo para desenvolvedores",
+  }
+];
+
+const Produtos = () => {
+  const [search, setSearch] = useState(""); const filteredProducts = mockProducts.filter((p) => p.name.toLowerCase().includes(search.toLowerCase()) );
+  
+    return(
+        <div className="container">
+            <h2>Produtos</h2>
+            <p>Descubra os melhores do nosso marketplace</p>
+        <S.BarraDePesquisa value={search} onChange={(e) => setSearch(e.target.value)} type="text"  placeholder="Buscar produtos..." />
+        <Lista item={filteredProducts}  />
+        </div>
+    )
+
+}
+
+export default Produtos
